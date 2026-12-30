@@ -1,0 +1,53 @@
+CNC VOX Personal Non-Commercial Licence, version 1.0
+Copyright (c) 2026 CNC VOX. All rights reserved except as granted below.
+
+1. Scope
+
+This licence covers the CNC VOX mfunc6.mac macro and accompanying
+documentation in this repository (the Software). CNC VOX retains copyright
+in its work. This licence does not cover third-party products or grant
+rights to CNC VOX trade marks.
+
+2. Personal permission
+
+CNC VOX grants individual members of the public a worldwide, royalty-free,
+non-exclusive licence to download, run, study, copy and modify the Software
+for their own personal, non-commercial use, including hobbies and private
+learning. Individuals may share original or modified copies free of charge
+under the conditions below.
+
+3. Business and corporate use excluded
+
+This licence grants no permission to any corporation or business, or to
+any person acting for or on behalf of one. It does not permit commercial
+use, including internal business operations, paid work, manufacturing
+goods for sale, providing services to clients, resale or bundling with a
+commercial product. These limits also apply to sole traders, contractors
+and employees acting in a business capacity, even when the Software is
+supplied free of charge.
+
+Any use outside the grant requires separate prior written permission from
+CNC VOX. Contact https://www.cncvox.com.au/ for licensing enquiries.
+These restrictions do not limit CNC VOX's use of its own work.
+
+4. Sharing and modifications
+
+Keep this licence, the copyright and attribution notices, and the safety
+warnings with each copy. Identify modifications and their dates clearly.
+Distribute modified copies only under these same terms. Do not suggest
+that CNC VOX has approved a modification or a particular installation.
+
+5. Machine safety and warranty
+
+The Software controls physical equipment. The operator is responsible for
+checking the machine configuration, tool offsets, input signals and motion
+before use. To the extent permitted by law, the Software is provided as is,
+without warranties, and CNC VOX excludes liability for loss, injury or
+damage arising from its use. Nothing in this licence excludes or limits
+rights, guarantees or remedies that cannot lawfully be excluded or limited.
+
+6. Termination
+
+Permission ends automatically if you breach these terms. On termination,
+stop using and distributing the Software. This licence does not restrict
+any rights you have independently under applicable law.
