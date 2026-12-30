@@ -1,0 +1,114 @@
+; CNC VOX | mfunc6.mac | Centroid CNC12 Acorn router
+; Manual tool change, fixed TT1 measurement and optional Fusion tool details.
+; Copyright (c) 2026 CNC VOX. All rights reserved.
+; CNC VOX Personal Non-Commercial Licence v1.0 (see LICENSE).
+; Individuals may use, modify and share free copies for personal use only.
+; No corporate, business or commercial use without written CNC VOX approval.
+; https://github.com/Mousali/centroid-cnc12-mfunc6
+; https://www.cncvox.com.au/
+;
+; Review the README before installation. This macro commands machine motion.
+; Reserve #390-#394 for five printable Fusion text lines, max 80 chars each.
+; #31653 = pending Fusion T number (0 means no details)
+; #31654 = one-call copy of #31653. Never used for motion or tool selection.
+; Clear #31653 before first use or a restart after interrupting the handoff.
+; Older programs use the original prompt when no matching details are pending.
+; Based on the original 2024 manual TT1 macro by Ammar at CNC VOX.
+;
+; Verify G28 (change position), G30 P2 (TT1), G53 Z0 and the active H.
+; CNC12 Mill manual, p. 200. User variables #29000-#31999 are read/write.
+; They survive job changes but clear when CNC12 exits.
+; Reserve #31600, #31602-#31604, #31646 and #31650-#31652 for M6 and TT1.
+; The first tool of a new CNC12 session needs a fresh measurement.
+; Set #31652 = 0 before first use and after any manual swap or reseating.
+; The recorded tool number is not a physical spindle sensor.
+;
+; #31600 = prompt timeout (0 waits for Cycle Start)
+; #31602 = fast probe feed in mm/min
+; #31603 = slow probe and release feed in mm/min
+; #31604 = TT1 PLC input from parameter 44 or 11
+; #31646 = caller's units (20 = inch, 21 = metric)
+; #31650 = recorded tool number (0 = unknown)
+; #31651 = last TT1 contact machine Z in mm, usable only if #31652 = 1
+; #31652 = measurement valid (0 = no, 1 = yes)
+
+IF #50001
+; Consume before all exits, including a same-tool skip or cancelled prompt.
+#31654 = #31653
+#31653 = 0
+IF #50001
+IF #4201 || #4202 THEN GOTO 1000
+IF #50001
+
+; A measured tool already in the spindle needs no stop, prompt or motion.
+IF #4120 > 0 && #4120 == #31650 && #31652 == 1 THEN GOTO 1000
+
+#31600 = 0
+#31602 = 1000
+#31603 = 100
+#31604 = 0
+
+M5
+IF #50001
+
+; Prefer parameter 44. Fall back to parameter 11 when 44 is zero.
+IF #9044 != 0 THEN #31604 = #9044
+IF #50001
+IF #9044 == 0 THEN #31604 = #9011
+IF #50001
+IF #31604 > 50000 THEN #31604 = #31604 - 50000
+IF #50001
+
+; Block an unset tool or missing TT1 input before any motion.
+N100
+IF #4120 > 0 && #31604 != 0 && #31604 != 50000 THEN GOTO 200
+M225 0 "M6: Check T number and TT1 input P44/P11.\nPress Cycle Cancel."
+IF #50001
+IF 1 == 1 THEN GOTO 100
+
+N200
+#31646 = #4006
+IF #50001
+G21
+
+; An interrupted change must not leave a valid tool record.
+#31652 = 0
+#31650 = 0
+IF #50001
+
+G28
+IF #50001
+IF #31654 != #4120 THEN GOTO 220
+M225 #31600 "#)Install T%.0f\n%s\n%s\n%s\n%s\n%s\nPress Cycle Start to continue" #4120 #390 #391 #392 #393 #394
+IF 1 == 1 THEN GOTO 230
+
+N220
+M225 #31600 "#)Please change tool to tool #%.0f\nPress Cycle Start to continue" #4120
+
+N230
+IF #50001
+G30P2
+
+; Fast contact, slow release, slow contact.
+M115 /Z P[#31604] F[#31602]
+M116 /Z P-[#31604] F[#31603]
+M115 /Z P[#31604] F[#31603]
+IF #50001
+
+; Use one final contact reading for the active H and TT1 baseline.
+#31651 = #5023
+#10000 = #31651
+IF #50001
+
+G53 Z0
+G28
+IF #50001
+IF #31646 == 20 THEN G20 ELSE G21
+IF #50001
+
+; Publish the measured tool only after the return move completes.
+#31650 = #4120
+#31652 = 1
+IF #50001
+
+N1000
